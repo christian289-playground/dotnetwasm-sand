@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모래 시뮬레이션 · WASM Lab</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./lab.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" id="webassembly">
+  <script type="importmap"></script>
+  <script type="module" src="main#[.{fingerprint}].js"></script>
+</head>
+<body data-lab="sand">
+  <header id="topbar"></header>
+  <main>
+    <div class="intro">
+      <div><h1>모래 시뮬레이션</h1><p>재료를 고르고 화면을 드래그하세요. 물은 불을 끄고, 기름은 물 위에 뜹니다.</p></div>
+      <span id="status" role="status">불러오는 중…</span>
+    </div>
+    <div class="studio">
+      <section class="panel screen" aria-label="실험 화면">
+        <div id="field">
+          <canvas width="320" height="200" tabindex="0" aria-label="입자 실험 공간. 방향키로 이동하고 엔터로 그립니다."></canvas>
+          <div id="brush" hidden></div>
+        </div>
+        <div class="transport toolbar">
+          <button id="pause"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/></svg><span>일시정지</span></button>
+          <button id="step" disabled>한 단계</button>
+          <span class="mono muted">320 × 200</span>
+          <output id="fps" class="mono" aria-live="off">— FPS</output>
+        </div>
+      </section>
+      <section class="panel tools" aria-label="그리기 도구">
+        <h2>재료</h2>
+        <div id="palette" role="group" aria-label="재료 선택">
+          <button data-tool="1" aria-pressed="true" style="--swatch:#ffca70">모래</button>
+          <button data-tool="2" style="--swatch:#439fff">물</button>
+          <button data-tool="3" style="--swatch:#9091ad">돌</button>
+          <button data-tool="4" style="--swatch:#c88554">나무</button>
+          <button data-tool="5" style="--swatch:#64d896">풀</button>
+          <button data-tool="6" style="--swatch:#bf7fce">기름</button>
+          <button data-tool="7" style="--swatch:#ff6743">불</button>
+          <button data-tool="0">지우개</button>
+        </div>
+        <label for="radius">붓 크기 <output for="radius" id="size">5</output></label>
+        <input type="range" id="radius" min="1" max="18" value="5">
+        <label for="speed">진행 속도
+          <select id="speed"><option value="0.25">0.25배</option><option value="0.5">0.5배</option><option value="1" selected>1배</option><option value="2">2배</option></select>
+        </label>
+        <div class="actions"><button id="reset">풍경 복원</button><button id="clear">비우기</button></div>
+      </section>
+    </div>
+    <div class="hint shortcuts"><span><kbd>1</kbd> ~ <kbd>7</kbd> 재료 선택</span><span><kbd>0</kbd> 또는 오른쪽 버튼으로 지우기</span><span><kbd>Space</kbd> 재생 · 정지</span></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+.studio { display: grid; grid-template-columns: minmax(0, 1fr) 286px; gap: 20px; align-items: start; }
+.screen, #field { overflow: hidden; }
+#field { position: relative; background: #111324; }
+canvas { width: 100%; height: auto; image-rendering: pixelated; touch-action: none; cursor: crosshair; }
+canvas:focus-visible { outline-offset: -3px; }
+#brush { position: absolute; border-radius: 50%; border: 1px solid white; transform: translate(-50%,-50%); pointer-events: none; box-shadow: 0 0 2px #000; }
+.transport { padding: 15px 18px; }
+.transport .mono { font-size: 13px; margin-left: auto; }
+#fps { min-width: 8ch; margin-left: 6px; text-align: end; color: var(--good); }
+.tools { padding: 22px; }
+#palette, .actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+#palette { margin-top: 16px; }
+#palette button { justify-content: flex-start; gap: 11px; min-height: 45px; padding-left: 15px; font-weight: 500; }
+#palette button::before { content: ''; width: 15px; height: 15px; background: var(--swatch); border-radius: 4px; box-shadow: inset 0 -3px #0002, inset 0 2px #fff2; }
+#palette [data-tool="0"]::before { background: repeating-conic-gradient(#525765 0 25%, #29303c 0 50%) 50% / 9px 9px; }
+#palette [aria-pressed="true"] { background: color-mix(in srgb, var(--swatch, var(--accent)) 12%, var(--panel)); border-color: var(--swatch, var(--accent)); }
+.tools label { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; }
+#radius { width: 100%; display: block; margin-top: 12px; }
+#size { color: var(--accent); font: 600 15px var(--mono); }
+#speed { min-height: 36px; padding: 5px 12px; }
+.actions { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.actions button { padding: 6px; }
+.shortcuts { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 18px; }
+@media (max-width: 940px) {
+  .studio { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  #palette { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .tools { padding: 16px; }
+  .tools h2 { font-size: 16px; }
+  .tools label { margin-top: 16px; }
+  .transport { padding: 11px; gap: 7px; }
+  .shortcuts { gap: 12px; }
+}
+@media (max-width: 520px) {
+  #palette { gap: 6px; margin-top: 10px; }
+  #palette button { font-size: 13px; padding: 4px; gap: 5px; justify-content: center; flex-direction: column; min-height: 56px; }
+  .transport span.mono { display: none; }
+  #fps { margin-left: auto; }
+  .shortcuts { display: none; }
+}

@@ -1,0 +1,8 @@
+<Project>
+  <Target Name="CheckPagesRuntime" BeforeTargets="CoreCompile">
+    <Error Condition="'$(WasmEnableThreads)' == 'true'"
+           Text="GitHub Pages에서 제공하지 않는 격리 헤더가 필요합니다. 공유 메모리 없이 실행하세요." />
+    <Error Condition="'$(UsingMicrosoftNETSdkBlazorWebAssembly)' == 'true' or '@(ReferencePath->WithMetadataValue('Filename', 'Microsoft.AspNetCore.Components.WebAssembly'))' != ''"
+           Text="Blazor 대신 Microsoft.NET.Sdk.WebAssembly와 JSExport를 사용하세요." />
+  </Target>
+</Project>
