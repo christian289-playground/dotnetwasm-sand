@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { verify } from './browser.mjs';
 
 await verify(async (page, checkPage) => {
+  const runtime = await page.textContent('#runtime');
+  assert.match(runtime, /^\.NET 11\./, `실행 중인 런타임: ${runtime}`);
+  console.log(`✓ ${runtime} 런타임`);
   await page.click('#clear');
   const canvas = page.locator('canvas');
   const box = await canvas.boundingBox();

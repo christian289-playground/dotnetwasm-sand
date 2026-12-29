@@ -131,6 +131,7 @@ function start(api, draw) {
 
 try {
   const { exports, runtime } = await boot(import.meta.resolve('./_framework/dotnet.js'));
+  $('#runtime').textContent = `.NET ${runtime.runtimeBuildInfo.productVersion}`;
   start(exports.SandLab, surface(canvas, runtime));
   ready('실행 중');
 } catch (error) {
